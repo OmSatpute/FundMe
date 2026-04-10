@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundMe | Draft Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: var(--color-bg-body) !important;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .main-content {
+            background: var(--color-bg-body) !important;
+            transition: background 0.3s ease;
+        }
+
+        .draft-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-bg-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .draft-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .draft-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .draft-subtitle {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.9375rem;
+            background: var(--color-bg-surface);
+            color: var(--color-text-main);
+            transition: border-color 0.2s, background-color 0.2s;
+            resize: vertical;
+            min-height: 100px;
+            box-sizing: border-box;
+            line-height: 1.5;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            background: var(--color-bg-surface);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .draft-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+            justify-content: flex-end;
+        }
+
+        .draft-actions .btn {
+            padding: 10px 20px;
+            font-size: 0.9375rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">FundMe.</span>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span class="nav-item-label">Dashboard</span>
+                </a>
+                <a href="explorer.html" class="nav-item" data-tooltip="Explorer">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span class="nav-item-label">Explorer</span>
+                </a>
+                <a href="saved.html" class="nav-item" data-tooltip="Saved">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                    </svg>
+                    <span class="nav-item-label">Saved</span>
+                </a>
+                <a href="drafts.html" class="nav-item active" data-tooltip="Drafts">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 0v6h6" />
+                    </svg>
+                    <span class="nav-item-label">Drafts</span>
+                </a>
+                <a href="applications.html" class="nav-item" data-tooltip="Applications">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                    <span class="nav-item-label">Applications</span>
+                </a>
+                <a href="business-opportunities.html" class="nav-item" data-tooltip="Business Opportunities">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
+                    </svg>
+                    <span class="nav-item-label">Business Opportunities</span>
+                </a>
+                <a href="profile.html" class="nav-item" data-tooltip="Startup Profile">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                    </svg>
+                    <span class="nav-item-label">Startup Profile</span>
+                </a>
+                <div class="sidebar-divider"></div>
+                <a href="settings.html" class="nav-item" data-tooltip="Settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.488.488 0 0 0-.59.22L2.09 8.83a.488.488 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg>
+                    <span class="nav-item-label">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <button class="btn btn-outline" id="menu-toggle"
+                        style="margin-right: 1rem; padding: 4px 8px; display: none;">☰</button>
+                    <!-- <a href="drafts.html" style="color: var(--color-text-secondary); text-decoration: none;">← Back</a> -->
+                    <h1 class="topbar-title">Draft Generator</h1>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="font-size: 0.875rem; text-align: right;">
+                        <div style="font-weight: 600;" id="header_user_name">...</div>
+                        <div style="font-size: 0.75rem; color: var(--color-text-secondary);" id="header_user_meta">...
+                        </div>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=User&background=0ea5e9&color=fff&size=32"
+                        alt="User Profile" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;"
+                        id="header_user_avatar">
+                </div>
+            </header>
+
+            <div class="container" style="padding-top: var(--spacing-lg); padding-bottom: 4rem;">
+                <div class="draft-container">
+                    <div class="draft-header">
+                        <h2 class="draft-title" id="page-title">Application Draft Generator</h2>
+                        <p class="draft-subtitle" id="page-subtitle">Review and edit the auto-generated application
+                            answers based on your startup profile.</p>
+                    </div>
+
+                    <div id="form-container">
+                        <!-- Fields will be rendered here -->
+                    </div>
+
+                    <div class="draft-actions">
+                        <button class="btn" id="aiGenerateBtn" onclick="generateDraft()"
+                            style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white; border: none; font-weight: 600;">✨
+                            Generate Draft</button>
+                        <div style="flex-grow: 1;"></div>
+                        <button class="btn btn-outline" onclick="copyAll()">Copy All</button>
+                        <button class="btn btn-outline" onclick="downloadDraft()">Download Draft</button>
+                        <button class="btn btn-primary" onclick="saveDraft()" id="saveBtn">Save Draft</button>
+                        <button class="btn btn-primary" onclick="goToPreview()"
+                            style="background: var(--color-success); border-color: var(--color-success);">Preview Draft
+                            & Apply</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // --- 1. CONFIGURATION: Opportunity Templates ---
+        const TEMPLATES = {
+            'o11': { // Google AI for Government Innovation
+                title: "Google AI for Government Innovation",
+                subtitle: "Specialized application for AI-driven public sector solutions",
+                sections: [
+                    {
+                        title: "I. Organization and Submitter Info",
+                        fields: [
+                            { id: "o11_org_name", label: "1. What is the full, registered (legal) name of your organization?", type: "text", required: true },
+                            { id: "o11_org_country", label: "2. In which country is your organization headquartered?", type: "select", options: ["United States", "India", "United Kingdom", "Canada", "Other"], required: true },
+                            { id: "o11_org_classification", label: "3. Which of the following classifications applies to your organization?", type: "select", options: ["Non-profit", "For-profit", "Academic Institution", "Government Agency"], required: true },
+                            { id: "o11_org_founded", label: "4.a What year was your organization founded? (YYYY)", type: "text", required: true },
+                            { id: "o11_org_budget", label: "4.b. What is your organization’s current annual budget (approximate in USD)?", type: "text", required: true },
+                            { id: "o11_org_employees", label: "4.c. What is your organization’s current number of full time employees?", type: "text", required: true },
+                            { id: "o11_org_website", label: "5.a. Website", type: "text", placeholder: "example.com" },
+                            { id: "o11_org_social", label: "5.b. Primary Social Media Channel", type: "text", placeholder: "example.com" },
+                            { id: "o11_prev_funding", label: "6. Have you received funding from Google.org before?", type: "select", options: ["Yes", "No"], required: true },
+                            { id: "o11_contact_name", label: "7. Submitter's Full Name", type: "text", required: true },
+                            { id: "o11_contact_email", label: "8. Submitter's Email", type: "text", required: true },
+                            { id: "o11_contact_phone", label: "9. Submitter's Phone", type: "text", required: true }
+                        ]
+                    },
+                    {
+                        title: "II. Project Overview",
+                        fields: [
+                            { id: "o11_proj_title", label: "10. Project Title (approx 10 words)", type: "text", required: true },
+                            { id: "o11_proj_summary", label: "11. Project Summary (approx 100 words)", type: "textarea", required: true },
+                            { id: "o11_proj_stage", label: "12. What is the current stage of your project?", type: "select", options: ["Concept", "Prototype", "Pilot", "Scaling"], required: true },
+                            { id: "o11_proj_alignment", label: "13. How does your project align with the challenge goals?", type: "textarea", required: true }
+                        ]
+                    },
+                    {
+                        title: "III. AI Methodology",
+                        fields: [
+                            { id: "o11_ai_stack", label: "14. What AI/ML technologies are you utilizing?", type: "textarea", required: true },
+                            { id: "o11_ai_innovation", label: "15. What is the core innovation in your AI approach?", type: "textarea", required: true },
+                            { id: "o11_ai_data", label: "16. Describe your data sources and data handling strategy.", type: "textarea", required: true }
+                        ]
+                    },
+                    {
+                        title: "IV. Impact and Scalability",
+                        fields: [
+                            { id: "o11_impact_metrics", label: "17. What are the key impact metrics for this project?", type: "textarea", required: true },
+                            { id: "o11_scaling_plan", label: "18. How do you plan to scale or replicate this solution?", type: "textarea", required: true }
+                        ]
+                    }
+                ]
+            },
+            'o10': { // ARIA Research Funding
+                title: "ARIA Research Funding",
+                subtitle: "High-risk, high-reward research and innovation projects",
+                sections: [
+                    {
+                        title: "Application Details",
+                        fields: [
+                            { id: "o10_proposal", label: "Detailed Project Proposal", type: "textarea", required: true },
+                            { id: "o10_novelty", label: "Innovation / Novelty Explanation", type: "textarea", required: true },
+                            { id: "o10_methodology", label: "Technical Approach & Methodology", type: "textarea", required: true },
+                            { id: "o10_impact", label: "Expected Impact Stat", type: "textarea", required: true },
+                            { id: "o10_milestones", label: "Execution Plan / Milestones", type: "textarea", required: true }
+                        ]
+                    }
+                ]
+            },
+            'generic': {
+                title: "Application Draft Generator",
+                subtitle: "Review and edit the auto-generated application answers based on your startup profile.",
+                sections: [
+                    {
+                        title: "Startup Details",
+                        fields: [
+                            { id: "overviewText", label: "Startup Overview", type: "textarea", required: true },
+                            { id: "problemText", label: "Problem Statement", type: "textarea", required: true },
+                            { id: "solutionText", label: "Solution", type: "textarea", required: true },
+                            { id: "marketText", label: "Market Opportunity", type: "textarea", required: true },
+                            { id: "teamText", label: "Team", type: "textarea", required: true },
+                            { id: "tractionText", label: "Traction", type: "textarea", required: true }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const SAMPLE_DATA = {
+            'o11': {
+                'o11_org_name': "",
+                'o11_org_country': "India",
+                'o11_org_classification': "For-profit",
+                'o11_org_founded': "",
+                'o11_org_budget': "",
+                'o11_org_employees': "",
+                'o11_org_website': "",
+                'o11_prev_funding': "No",
+                'o11_contact_name': "",
+                'o11_contact_email': "",
+                'o11_proj_title': "",
+                'o11_proj_summary': "",
+                'o11_proj_stage': "Pilot",
+                'o11_proj_alignment': "",
+                'o11_ai_stack': "",
+                'o11_ai_innovation': "",
+                'o11_ai_data': "",
+                'o11_impact_metrics': "",
+                'o11_scaling_plan': ""
+            },
+            'o10': {
+                'o10_proposal': "",
+                'o10_novelty': "",
+                'o10_methodology': "",
+                'o10_impact': "",
+                'o10_milestones': ""
+            },
+            'generic': {
+                'overviewText': "...",
+                'missionText': "...",
+                'problemText': "...",
+                'solutionText': "...",
+                'marketText': "...",
+                'teamText': "...",
+                'tractionText': "..."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const opportunityId = params.get('opportunity_id') || 'generic';
+        const template = TEMPLATES[opportunityId] || TEMPLATES['generic'];
+
+        function init() {
+            renderFields();
+            loadDraft();
+        }
+
+        function renderFields() {
+            document.getElementById('page-title').textContent = template.title;
+            document.getElementById('page-subtitle').textContent = template.subtitle;
+            const container = document.getElementById('form-container');
+            container.innerHTML = '';
+
+            template.sections.forEach(section => {
+                const sectionEl = document.createElement('div');
+                sectionEl.style.marginBottom = '2rem';
+                if (template.sections.length > 1) {
+                    sectionEl.innerHTML = `<h3 style="margin-bottom: 1rem; color: var(--color-primary-dark); font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">${section.title}</h3>`;
+                }
+
+                section.fields.forEach(field => {
+                    const group = document.createElement('div');
+                    group.className = 'form-group';
+
+                    const label = document.createElement('label');
+                    label.className = 'form-label';
+                    label.innerHTML = `${field.label}${field.required ? ' <span style="color:var(--color-alert)">*</span>' : ''}`;
+                    group.appendChild(label);
+
+                    let input;
+                    if (field.type === 'textarea') {
+                        input = document.createElement('textarea');
+                        input.className = 'form-textarea';
+                    } else if (field.type === 'select') {
+                        input = document.createElement('select');
+                        input.className = 'form-textarea'; // Reuse style
+                        field.options.forEach(opt => {
+                            const o = document.createElement('option');
+                            o.value = opt;
+                            o.textContent = opt;
+                            input.appendChild(o);
+                        });
+                    } else {
+                        input = document.createElement('input');
+                        input.type = field.type;
+                        input.className = 'form-textarea'; // Reuse style
+                    }
+
+                    input.id = field.id;
+                    if (field.placeholder) input.placeholder = field.placeholder;
+                    group.appendChild(input);
+                    sectionEl.appendChild(group);
+                });
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function getDraftKey() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userId = user ? user.user_id : 'u1';
+            return `draft_${userId}_${opportunityId}`;
+        }
+
+        function loadDraft() {
+            const saved = JSON.parse(localStorage.getItem(getDraftKey()));
+            const data = saved || SAMPLE_DATA[opportunityId] || SAMPLE_DATA['generic'];
+
+            template.sections.forEach(section => {
+                section.fields.forEach(field => {
+                    const el = document.getElementById(field.id);
+                    if (el && data[field.id]) {
+                        el.value = data[field.id];
+                    }
+                });
+            });
+        }
+
+        function saveDraft() {
+            const data = {};
+            template.sections.forEach(section => {
+                section.fields.forEach(field => {
+                    const el = document.getElementById(field.id);
+                    if (el) data[field.id] = el.value;
+                });
+            });
+
+            localStorage.setItem(getDraftKey(), JSON.stringify(data));
+
+            const saveBtn = document.getElementById('saveBtn');
+            const originalText = saveBtn.innerText;
+            saveBtn.innerText = 'Saved!';
+            saveBtn.style.background = '#059669';
+
+            setTimeout(() => {
+                saveBtn.innerText = originalText;
+                saveBtn.style.background = '';
+            }, 2000);
+        }
+
+        function goToPreview() {
+            saveDraft();
+            window.location.href = `draft-preview.html?opportunity_id=${opportunityId}`;
+        }
+
+        async function generateDraft() {
+            const btn = document.getElementById('aiGenerateBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✨ Generating...';
+            btn.disabled = true;
+
+            try {
+                // Get user profile
+                const user = JSON.parse(localStorage.getItem('user'));
+                const userId = user ? user.user_id : 'u1'; // fallback
+                const profileRes = await fetch(`/api/founder/profile?user_id=${userId}`);
+                let profile = {};
+                if (profileRes.ok) {
+                    profile = await profileRes.json();
+                } else {
+                    console.warn("Could not load real profile, using dummy basic info.");
+                    profile = { "sector": "Technology", "stage": "Seed", "description": "Innovative startup" };
+                }
+
+                // Gather fields specification
+                const form_fields = {};
+                template.sections.forEach(s => {
+                    s.fields.forEach(f => {
+                        form_fields[f.id] = f.label;
+                    });
+                });
+
+                const res = await fetch('/api/ai/generate-draft', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ profile, form_fields })
+                });
+
+                const data = await res.json();
+                if (data.error) throw new Error(data.error);
+
+                // Clean markdown if OpenRouter wrapped the JSON
+                let resultRaw = data.result.trim();
+                if (resultRaw.startsWith('\`\`\`json')) {
+                    resultRaw = resultRaw.replace(/^\`\`\`json/, '').replace(/\`\`\`$/, '');
+                } else if (resultRaw.startsWith('\`\`\`')) {
+                    resultRaw = resultRaw.replace(/^\`\`\`/, '').replace(/\`\`\`$/, '');
+                }
+
+                const generated = JSON.parse(resultRaw.trim());
+
+                // Fill fields
+                for (const key in generated) {
+                    const el = document.getElementById(key);
+                    if (el) el.value = generated[key];
+                }
+
+                btn.innerHTML = '✨ Generated';
+            } catch (err) {
+                console.error(err);
+                alert('Failed to generate draft. Ensure you have network and API properly configured.');
+                btn.innerHTML = originalText;
+            } finally {
+                btn.disabled = false;
+                setTimeout(() => { if (!btn.disabled && btn.innerHTML === '✨ Generated') btn.innerHTML = originalText; }, 3000);
+            }
+        }
+
+        function copyAll() {
+            let text = `${template.title}\n\n`;
+            template.sections.forEach(section => {
+                text += `--- ${section.title} ---\n`;
+                section.fields.forEach(field => {
+                    const el = document.getElementById(field.id);
+                    text += `${field.label}\n${el ? el.value : ''}\n\n`;
+                });
+            });
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Draft copied to clipboard!');
+            });
+        }
+
+        function downloadDraft() {
+            let text = `${template.title}\n\n`;
+            template.sections.forEach(section => {
+                text += `--- ${section.title} ---\n`;
+                section.fields.forEach(field => {
+                    const el = document.getElementById(field.id);
+                    text += `${field.label}\n${el ? el.value : ''}\n\n`;
+                });
+            });
+
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Draft_${opportunityId}.txt`;
+            a.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

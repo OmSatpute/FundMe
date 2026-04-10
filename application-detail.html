@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundMe | Application Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: var(--color-bg-body) !important; transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .main-content {
+            background: var(--color-bg-body) !important; transition: background 0.3s ease;
+        }
+
+        .detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+            padding-bottom: var(--spacing-2xl);
+        }
+
+        /* Overview Header */
+        .app-overview {
+            background: var(--color-bg-surface);
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .app-status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            background: #E0E7FF;
+            color: #4338CA;
+            border: 1px solid #C7D2FE;
+            margin-bottom: 1rem;
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-row h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .title-row .org-name {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-secondary);
+        }
+
+        .meta-value {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+        }
+
+        /* Section Containers */
+        .section-card {
+            background: var(--color-bg-surface);
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Status Timeline */
+        .timeline-container {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: var(--color-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -24px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-bg-surface);
+            border: 2px solid var(--color-border-hover);
+            z-index: 1;
+        }
+
+        .timeline-item.active .timeline-marker {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            box-shadow: 0 0 0 4px #EFF6FF;
+        }
+
+        .timeline-item.completed .timeline-marker {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+
+        .timeline-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .timeline-stage {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-text-main);
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+            max-width: 400px;
+        }
+
+        .timeline-date {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .timeline-item.active .timeline-stage {
+            color: var(--color-primary-dark);
+        }
+
+        /* Document Tracker */
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .doc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--color-bg-body);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+        }
+
+        .doc-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .doc-icon {
+            font-size: 1.5rem;
+        }
+
+        .doc-name {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-text-main);
+            margin-bottom: 2px;
+        }
+
+        .doc-status {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .doc-status.uploaded {
+            color: #166534;
+            font-weight: 500;
+        }
+
+        /* Form Inputs for Outcome/Feedback */
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.9375rem;
+            background: var(--color-bg-surface);
+            color: var(--color-text-main);
+            transition: border-color 0.2s;
+        }
+
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            background: var(--color-bg-surface);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: transform 0.2s ease;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            background: var(--color-bg-body);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .conditional-section {
+            display: none;
+            padding: 1rem;
+            background: var(--color-bg-body);
+            border: 1px dashed #CBD5E1;
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+        }
+
+        .conditional-section.active {
+            display: block;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-main);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">FundMe.</span>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </button>
+            </div>
+                        <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span class="nav-item-label">Dashboard</span>
+                </a>
+                <a href="explorer.html" class="nav-item" data-tooltip="Explorer">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span class="nav-item-label">Explorer</span>
+                </a>
+                <a href="saved.html" class="nav-item" data-tooltip="Saved">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                    </svg>
+                    <span class="nav-item-label">Saved</span>
+                </a>
+                <a href="drafts.html" class="nav-item" data-tooltip="Drafts">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 0v6h6" />
+                    </svg>
+                    <span class="nav-item-label">Drafts</span>
+                </a>
+                <a href="applications.html" class="nav-item active" data-tooltip="Applications">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                    <span class="nav-item-label">Applications</span>
+                </a>
+                <a href="business-opportunities.html" class="nav-item" data-tooltip="Business Opportunities">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
+                    </svg>
+                    <span class="nav-item-label">Business Opportunities</span>
+                </a>
+                <a href="profile.html" class="nav-item" data-tooltip="Startup Profile">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                    </svg>
+                    <span class="nav-item-label">Startup Profile</span>
+                </a>
+                <div class="sidebar-divider"></div>
+                <a href="settings.html" class="nav-item" data-tooltip="Settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.488.488 0 0 0-.59.22L2.09 8.83a.488.488 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg>
+                    <span class="nav-item-label">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="btn btn-outline" id="menu-toggle"
+                    style="margin-right: 1rem; padding: 4px 8px; display: none;">☰</button>
+                <div style="flex: 1; display: flex; align-items: center; gap: 0.75rem;">
+                    <a href="applications.html" style="color: var(--color-text-secondary); text-decoration: none;">←
+                        Back</a>
+                    <h1 class="topbar-title">Application Detail</h1>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="font-size: 0.875rem; text-align: right;">
+                        <div style="font-weight: 600;" id="header_user_name">...</div>
+                        <div style="font-size: 0.75rem; color: var(--color-text-secondary);" id="header_user_meta">...</div>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=User&background=0ea5e9&color=fff&size=32" alt="User Profile" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" id="header_user_avatar">
+                </div>
+            </header>
+
+            <div class="container" style="padding-top: var(--spacing-lg);">
+                <div class="detail-container">
+
+                    <!-- 1. Overview Section -->
+                    <div class="app-overview">
+                        <div class="app-status-badge" id="detailBadge">Under Review</div>
+
+                        <div class="title-row">
+                            <div>
+                                <h2 id="detailTitle">NSF Seed Fund (Phase I)</h2>
+                                <div class="org-name" id="detailOrg">National Science Foundation</div>
+                            </div>
+                            <div style="display: flex; gap: 0.75rem;">
+                                <button class="btn btn-primary" onclick="window.location.href='draft-generator.html'">Prepare Draft</button>
+                                <button class="btn btn-outline">Update Status</button>
+                            </div>
+                        </div>
+
+                        <div class="meta-grid">
+                            <div class="meta-item">
+                                <span class="meta-label">Applied On</span>
+                                <span class="meta-value" id="detailApplied">Oct 12, 2026</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Deadline</span>
+                                <span class="meta-value" id="detailDeadline">Oct 15, 2026</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Opportunity Type</span>
+                                <span class="meta-value" id="detailType">Grant (Non-dilutive)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Status Timeline -->
+                    <div class="section-card">
+                        <h3 class="section-title"><span>⏳</span> Application Timeline</h3>
+
+                        <div class="timeline-container" id="detailTimeline">
+                            <!-- Dynamic timeline items inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- 3. Documents Tracker -->
+                    <div class="section-card">
+                        <h3 class="section-title"><span>📂</span> Post-Application Documents</h3>
+                        <p style="color: var(--color-text-secondary); font-size: 0.875rem; margin-bottom: 1.5rem;">
+                            Track and manage additional documents requested by the program after your initial
+                            application.
+                        </p>
+
+                        <div class="doc-list" id="detailDocs">
+                            <!-- Dynamic document items inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- 4. Outcome & Feedback Form -->
+                    <div class="section-card">
+                        <h3 class="section-title"><span>📝</span> Final Outcome & Feedback</h3>
+                        <p style="color: var(--color-text-secondary); font-size: 0.875rem; margin-bottom: 1.5rem;">
+                            Record the final decision of this application to track your historical success rate, and log
+                            any actionable feedback provided by the reviewers.
+                        </p>
+
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 600px;">
+                            <div>
+                                <label class="form-label">Final Outcome</label>
+                                <select class="form-select">
+                                    <option>Still Pending / In Progress</option>
+                                    <option>Accepted</option>
+                                    <option>Waitlisted</option>
+                                    <option>Rejected</option>
+                                    <option>Withdrawn</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="form-label">Reviewer Feedback (Optional)</label>
+                                <textarea class="form-textarea"
+                                    placeholder="Paste structural feedback or notes here... If you were formally rejected without feedback, you can log an 'Assumed Reason' based on program criteria."></textarea>
+                            </div>
+
+                            <div>
+                                <button class="btn btn-primary">Save Notes</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div class="modal-overlay" id="statusModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title">Update Status</h2>
+                    <div style="font-size: 0.875rem; color: var(--color-text-secondary);">
+                        Opportunity: <strong id="modalOppName" style="color: var(--color-text-main);">NSF Seed
+                            Fund</strong><br>
+                        Current Status: <span id="modalCurrentStatus" style="color: var(--color-text-main);">Under
+                            Review</span>
+                    </div>
+                </div>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">New Status</label>
+                    <select class="form-select" id="newStatusSelect">
+                        <option value="Applied">Applied</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Shortlisted">Shortlisted</option>
+                        <option value="Interview / Pitch Round">Interview / Pitch Round</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Waitlisted">Waitlisted</option>
+                        <option value="Withdrawn">Withdrawn</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Next Step or Update</label>
+                    <textarea class="form-textarea" id="nextStepInput"
+                        placeholder="e.g. Waiting for panel review results."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Last Updated</label>
+                    <div id="lastUpdateDate"
+                        style="font-size: 0.9375rem; font-weight: 500; color: var(--color-text-main);">Oct 25, 2026
+                    </div>
+                </div>
+
+                <!-- Conditional: Rejected -->
+                <div class="conditional-section" id="rejectedSection">
+                    <label class="form-label">Did the program provide feedback?</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="feedbackType" value="yes" checked>
+                            Yes</label>
+                        <label class="radio-label"><input type="radio" name="feedbackType" value="no"> No</label>
+                        <label class="radio-label"><input type="radio" name="feedbackType" value="assumed"> Assumed
+                            reason</label>
+                    </div>
+                    <div id="feedbackTextContainer">
+                        <label class="form-label" id="feedbackLabel">Feedback Details</label>
+                        <textarea class="form-textarea" id="feedbackInput"
+                            placeholder="Paste feedback here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Conditional: Accepted -->
+                <div class="conditional-section" id="acceptedSection">
+                    <div class="form-group">
+                        <label class="form-label">Program Start Date</label>
+                        <input type="date" class="form-input" id="acceptedStartDate" style="margin-bottom: 1rem;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Next Milestone / Notes</label>
+                        <textarea class="form-textarea" id="acceptedNotes"
+                            placeholder="e.g. Preparing onboarding documents."></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveUpdateBtn">Save Update</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Sidebar Toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sidebar.classList.toggle('open');
+                });
+            }
+
+            // Dynamic Content Loading based on ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const appId = urlParams.get('id') || 'nsf'; // Default to nsf if no param
+
+            const appData = {
+                'nsf': {
+                    title: 'NSF Seed Fund (Phase I)',
+                    org: 'National Science Foundation',
+                    status: 'Under Review',
+                    badgeStyles: 'background: #E0E7FF; color: #4338CA; border-color: #C7D2FE;',
+                    applied: 'Oct 12, 2026',
+                    deadline: 'Oct 15, 2026',
+                    type: 'Grant (Non-dilutive)',
+                    timeline: [
+                        { stage: 'Applied', desc: 'Initial application submitted successfully via the portal.', date: 'Oct 12, 2026', state: 'completed' },
+                        { stage: 'Under Review', desc: 'Awaiting administrative validation and assignment to the technical review panel.', date: 'Oct 18, 2026', state: 'active' },
+                        { stage: 'Panel Pitch (Expected)', desc: 'Finalist pitch session. Only shortlisted applicants will be invited.', date: 'Pending', state: '' }
+                    ],
+                    docs: [
+                        { name: 'Executive Summary File', icon: '📄', status: 'Uploaded on Oct 12', statusClass: 'uploaded', btnText: 'Replace', btnClass: 'btn-outline' },
+                        { name: '36-Month Financial Projections', icon: '📊', status: 'Pending (Required if shortlisted)', statusClass: '', btnText: 'Upload', btnClass: 'btn-primary', highlight: true }
+                    ]
+                },
+                'yc': {
+                    title: 'Y Combinator W27',
+                    org: 'Accelerator',
+                    status: 'Applied',
+                    badgeStyles: 'background: #E5E7EB; color: #374151; border-color: #E5E7EB;',
+                    applied: 'Oct 20, 2026',
+                    deadline: 'Nov 01, 2026',
+                    type: 'Accelerator Program',
+                    timeline: [
+                        { stage: 'Applied', desc: 'Application submitted successfully.', date: 'Oct 20, 2026', state: 'completed' },
+                        { stage: 'Application Review', desc: 'Window open. Profiles are locked and pending the start of the initial filtering process on Nov 02.', date: 'Pending', state: 'active' },
+                        { stage: 'Interview', desc: 'Short 10-minute partner interview.', date: 'Pending', state: '' }
+                    ],
+                    docs: [
+                        { name: 'Founder Intro Video', icon: '🎥', status: 'Uploaded on Oct 20', statusClass: 'uploaded', btnText: 'Replace', btnClass: 'btn-outline' }
+                    ]
+                },
+                'climate': {
+                    title: 'Climate Impact Fund',
+                    org: 'Breakthrough Energy',
+                    status: 'Shortlisted',
+                    badgeStyles: 'background: #FEF3C7; color: #92400E; border-color: #FDE68A;',
+                    applied: 'Sep 05, 2026',
+                    deadline: 'Rolling',
+                    type: 'Venture Fund',
+                    timeline: [
+                        { stage: 'Applied', desc: 'Initial screening materials submitted.', date: 'Sep 05, 2026', state: 'completed' },
+                        { stage: 'Shortlisted', desc: 'Selected for Partner Review.', date: 'Oct 21, 2026', state: 'completed' },
+                        { stage: 'Data Room Review', desc: 'Awaiting financial projections before initial partner meeting.', date: 'Pending', state: 'active' }
+                    ],
+                    docs: [
+                        { name: 'Pitch Deck', icon: '📄', status: 'Uploaded on Sep 05', statusClass: 'uploaded', btnText: 'Replace', btnClass: 'btn-outline' },
+                        { name: '36-Month Financial Projections', icon: '📊', status: 'Action Required', statusClass: '', btnText: 'Upload', btnClass: 'btn-primary', highlight: true }
+                    ]
+                },
+                'techstars': {
+                    title: 'Techstars London',
+                    org: 'Accelerator',
+                    status: 'Rejected',
+                    badgeStyles: 'background: #FEE2E2; color: #991B1B; border-color: #FECACA;',
+                    applied: 'Aug 10, 2026',
+                    deadline: 'Sep 01, 2026',
+                    type: 'Accelerator Program',
+                    timeline: [
+                        { stage: 'Applied', desc: 'Application submitted.', date: 'Aug 10, 2026', state: 'completed' },
+                        { stage: 'Under Review', desc: 'Application reviewed by London team.', date: 'Sep 05, 2026', state: 'completed' },
+                        { stage: 'Rejected', desc: 'Traction is slightly too early for this cohort.', date: 'Sep 15, 2026', state: 'completed' }
+                    ],
+                    docs: [
+                        { name: 'Application PDF', icon: '📄', status: 'Submitted', statusClass: 'uploaded', btnText: 'View', btnClass: 'btn-outline' }
+                    ]
+                }
+            };
+
+            const data = appData[appId];
+            if (!data) return;
+
+            // Update Header & Meta
+            document.getElementById('detailTitle').innerText = data.title;
+            document.getElementById('detailOrg').innerText = data.org;
+            const detailBadge = document.getElementById('detailBadge');
+            detailBadge.innerText = data.status;
+            detailBadge.style.cssText = data.badgeStyles;
+
+            document.getElementById('detailApplied').innerText = data.applied;
+            document.getElementById('detailDeadline').innerText = data.deadline;
+            document.getElementById('detailType').innerText = data.type;
+
+            // Update Timeline
+            const timelineContainer = document.getElementById('detailTimeline');
+            timelineContainer.innerHTML = data.timeline.map(item => `
+                <div class="timeline-item ${item.state}">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div>
+                            <div class="timeline-stage">${item.stage}</div>
+                            <div class="timeline-desc">${item.desc}</div>
+                        </div>
+                        <div class="timeline-date">${item.date}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update Docs
+            const docsContainer = document.getElementById('detailDocs');
+            docsContainer.innerHTML = data.docs.map(doc => `
+                <div class="doc-row" ${doc.highlight ? 'style="background: white;"' : ''}>
+                    <div class="doc-info">
+                        <div class="doc-icon">${doc.icon}</div>
+                        <div>
+                            <div class="doc-name" ${doc.highlight ? 'style="color: var(--color-primary-dark);"' : ''}>${doc.name}</div>
+                            <div class="doc-status ${doc.statusClass}">${doc.status}</div>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn ${doc.btnClass}" style="padding: 6px 12px; font-size: 0.8125rem;">${doc.btnText}</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Set select outcome to default
+            const selectOptions = document.querySelectorAll('.form-select option');
+            selectOptions.forEach(opt => {
+                if (opt.innerText === data.status) opt.selected = true;
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('statusModal');
+            const newStatusSelect = document.getElementById('newStatusSelect');
+            const rejectedSection = document.getElementById('rejectedSection');
+            const acceptedSection = document.getElementById('acceptedSection');
+            const feedbackRadios = document.querySelectorAll('input[name="feedbackType"]');
+            const feedbackTextContainer = document.getElementById('feedbackTextContainer');
+            const feedbackInput = document.getElementById('feedbackInput');
+            const feedbackLabel = document.getElementById('feedbackLabel');
+
+            const getFormattedDate = () => {
+                const options = { month: 'short', day: 'numeric', year: 'numeric' };
+                return new Intl.DateTimeFormat('en-US', options).format(new Date());
+            };
+
+            const updateBtn = document.querySelector('.title-row .btn-outline');
+            if (updateBtn) {
+                updateBtn.addEventListener('click', () => {
+                    const title = document.getElementById('detailTitle').innerText;
+                    const currentStatus = document.getElementById('detailBadge').innerText;
+
+                    document.getElementById('modalOppName').innerText = title;
+                    document.getElementById('modalCurrentStatus').innerText = currentStatus;
+                    document.getElementById('nextStepInput').value = '';
+                    document.getElementById('lastUpdateDate').innerText = getFormattedDate();
+
+                    newStatusSelect.value = Array.from(newStatusSelect.options).find(opt => opt.text === currentStatus)?.value || 'Under Review';
+                    newStatusSelect.dispatchEvent(new Event('change'));
+
+                    document.getElementById('acceptedStartDate').value = '';
+                    document.getElementById('acceptedNotes').value = '';
+                    feedbackRadios[0].checked = true;
+                    feedbackRadios[0].dispatchEvent(new Event('change'));
+                    feedbackInput.value = '';
+
+                    modal.classList.add('active');
+                });
+            }
+
+            const closeModal = () => {
+                modal.classList.remove('active');
+            };
+
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            newStatusSelect.addEventListener('change', (e) => {
+                const val = e.target.value;
+                rejectedSection.classList.remove('active');
+                acceptedSection.classList.remove('active');
+
+                if (val === 'Rejected') {
+                    rejectedSection.classList.add('active');
+                } else if (val === 'Accepted') {
+                    acceptedSection.classList.add('active');
+                }
+            });
+
+            feedbackRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const val = e.target.value;
+                    if (val === 'no') {
+                        feedbackTextContainer.style.display = 'none';
+                        feedbackInput.value = '';
+                    } else {
+                        feedbackTextContainer.style.display = 'block';
+                        if (val === 'yes') {
+                            feedbackLabel.innerText = "Paste feedback here:";
+                            feedbackInput.placeholder = "e.g. Traction is slightly too early for this cohort.";
+                        } else if (val === 'assumed') {
+                            feedbackLabel.innerText = "Assumed reason:";
+                            feedbackInput.placeholder = "e.g. Program typically accepts revenue-stage startups.";
+                        }
+                    }
+                });
+            });
+
+            const getStatusClassAndColor = (status) => {
+                const map = {
+                    'Applied': 'background: #E5E7EB; color: #374151; border-color: #E5E7EB;',
+                    'Under Review': 'background: #E0E7FF; color: #4338CA; border-color: #C7D2FE;',
+                    'Shortlisted': 'background: #FEF3C7; color: #92400E; border-color: #FDE68A;',
+                    'Interview / Pitch Round': 'background: #FCE7F3; color: #9D174D; border-color: #FBCFE8;',
+                    'Accepted': 'background: #DCFCE7; color: #166534; border-color: #BBF7D0;',
+                    'Rejected': 'background: #FEE2E2; color: #991B1B; border-color: #FECACA;',
+                    'Waitlisted': 'background: #FEF3C7; color: #92400E; border-color: #FDE68A;',
+                    'Withdrawn': 'background: #E5E7EB; color: #374151; border-color: #E5E7EB;'
+                };
+                return map[status] || 'background: #E5E7EB; color: #374151; border-color: #E5E7EB;';
+            };
+
+            document.getElementById('saveUpdateBtn').addEventListener('click', () => {
+                const newStatus = newStatusSelect.value;
+                const nextStep = document.getElementById('nextStepInput').value;
+                const updateDate = document.getElementById('lastUpdateDate').innerText;
+
+                // 1. Update Status Badge
+                const badge = document.getElementById('detailBadge');
+                if (badge) {
+                    badge.style.cssText = getStatusClassAndColor(newStatus);
+                    badge.innerText = newStatus;
+                }
+
+                // 2. Append Timeline (Demo Implementation)
+                const timelineContainer = document.getElementById('detailTimeline');
+                if (timelineContainer) {
+                    const typeCheckedValue = document.querySelector('input[name="feedbackType"]')?.checked ? document.querySelector('input[name="feedbackType"]:checked').value : 'no';
+                    const feedbackMsg = document.getElementById('feedbackInput').value || '';
+                    const extraNotes = document.getElementById('acceptedNotes').value || '';
+
+                    let appendedDesc = nextStep;
+
+                    if (newStatus === 'Rejected' && typeCheckedValue !== 'no' && feedbackMsg) {
+                        appendedDesc = `${appendedDesc ? appendedDesc + ' - ' : ''}"${feedbackMsg}"`;
+                    }
+                    if (newStatus === 'Accepted' && extraNotes) {
+                        appendedDesc = `${appendedDesc ? appendedDesc + ' - ' : ''}${extraNotes}`;
+                    }
+
+                    if (!appendedDesc) appendedDesc = `Status transitioned to ${newStatus}`;
+
+                    const newTimelineHTML = `
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div>
+                                    <div class="timeline-stage" style="color: var(--color-primary-dark);">${newStatus}</div>
+                                    <div class="timeline-desc">${appendedDesc}</div>
+                                </div>
+                                <div class="timeline-date">${updateDate}</div>
+                            </div>
+                        </div>
+                    `;
+                    timelineContainer.insertAdjacentHTML('beforeend', newTimelineHTML);
+
+                    // visually set the last element to "active" style for polish
+                    const items = timelineContainer.querySelectorAll('.timeline-item');
+                    items.forEach(i => i.classList.replace('active', 'completed'));
+                    if (items.length > 0) items[items.length - 1].className = 'timeline-item active';
+                }
+
+                closeModal();
+            });
+        });
+    </script>
+</body>
+
+</html>

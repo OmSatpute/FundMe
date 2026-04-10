@@ -1,0 +1,567 @@
+{
+  "users": [
+    {
+      "user_id": "u1",
+      "name": "Rahul Sharma",
+      "email": "rahul@bharatfintech.in",
+      "password": "password123",
+      "role": "founder",
+      "avatar": "https://ui-avatars.com/api/?name=Rahul+Sharma&background=0ea5e9&color=fff&size=32",
+      "created_at": "2026-04-01"
+    },
+    {
+      "user_id": "ua81cd1",
+      "name": "Om Satpute",
+      "email": "om@medilink.com",
+      "password": "12345",
+      "role": "founder",
+      "avatar": "https://ui-avatars.com/api/?name=Om%20Satpute&background=0ea5e9&color=fff&size=32",
+      "created_at": "2026-04-08"
+    },
+    {
+      "user_id": "u6ee962",
+      "name": "Avni Gaur",
+      "email": "avnigaur850@gmail.com",
+      "password": "avniyashi",
+      "role": "founder",
+      "avatar": "https://ui-avatars.com/api/?name=Avni%20Gaur&background=0ea5e9&color=fff&size=32",
+      "created_at": "2026-04-09"
+    },
+    {
+      "user_id": "u90e29c",
+      "name": "Avni Gaur",
+      "email": "rajeevsharmapappu123@gmail.com",
+      "password": "avniyashi",
+      "role": "founder",
+      "avatar": "https://ui-avatars.com/api/?name=Avni%20Gaur&background=0ea5e9&color=fff&size=32",
+      "created_at": "2026-04-09"
+    },
+    {
+      "user_id": "u2712b0",
+      "name": "Om Satpute",
+      "email": "om@agrisens.com",
+      "password": "12345",
+      "role": "founder",
+      "avatar": "https://ui-avatars.com/api/?name=Om%20Satpute&background=0ea5e9&color=fff&size=32",
+      "created_at": "2026-04-10"
+    },
+    {
+      "user_id": "ucfa5e7",
+      "name": "Om Satpute",
+      "email": "om@agrisense.co",
+      "password": "12345",
+      "role": "founder",
+      "avatar": "https://ui-avatars.com/api/?name=Om%20Satpute&background=0ea5e9&color=fff&size=32",
+      "created_at": "2026-04-10"
+    }
+  ],
+  "founder_profiles": [
+    {
+      "founder_id": "f1",
+      "user_id": "u1",
+      "startup_name": "Bharat Fintech",
+      "sector": "Fintech",
+      "stage": "Early Revenue",
+      "startup_overview": "Bharat Fintech is building the next generation of financial infrastructure for Indian SMEs, helping businesses manage cash flow and access credit through AI-driven automation.",
+      "problem_statement": "",
+      "website": "https://bharatfintech.in",
+      "application_email": "apply@bharatfintech.in",
+      "team_size": 6,
+      "founded_year": 2024,
+      "location": "Bengaluru, India",
+      "documents": {
+        "pitch_deck": "acme_pitch_deck.pdf",
+        "financial_projections": "acme_financials.pdf",
+        "letters_of_support": null,
+        "budget_breakdown": null
+      },
+      "profile_completion": {
+        "score": 85,
+        "missing_fields": [
+          "letters_of_support",
+          "budget_breakdown",
+          "traction_metrics"
+        ]
+      }
+    },
+    {
+      "founder_id": "ff2545c",
+      "user_id": "ua81cd1",
+      "startup_name": "MediLink",
+      "sector": "HealthTech",
+      "stage": "Growth",
+      "startup_overview": "MediLink is a digital health startup that combines telemedicine with AI-driven diagnostics to improve access to affordable healthcare services in underserved regions. The platform connects patients with verified doctors and healthcare providers remotely, reducing the gap between urban medical infrastructure and rural patient needs. With a focus on preventive care and continuous monitoring, MediLink aims to become a comprehensive digital healthcare ecosystem.",
+      "website": "medilink.com",
+      "application_email": "om@medilink.com",
+      "problem_statement": "Access to quality healthcare remains a major challenge in rural and semi-urban areas, where patients face long travel times, high consultation costs, and a shortage of qualified medical professionals.",
+      "solution_summary": "MediLink provides a unified platform for patients to consult doctors via video, receive AI-assisted preliminary diagnoses, and access digital prescriptions, while leveraging machine learning models to identify potential risks early and improve treatment accuracy.",
+      "target_customers": "Rural populations, small clinics, community health workers, NGOs, and public health initiatives.",
+      "business_model": "Blended revenue model with basic consultations at low cost, premium services such as specialist consultations and advanced diagnostics, and B2B collaborations and subscription-based services with healthcare providers and institutions.",
+      "team_size": 0,
+      "founded_year": 2026,
+      "location": "",
+      "documents": {
+        "pitch_deck": null,
+        "financial_projections": null,
+        "letters_of_support": null,
+        "budget_breakdown": null
+      },
+      "profile_completion": {
+        "score": 0,
+        "missing_fields": []
+      }
+    },
+    {
+      "founder_id": "fb0b607",
+      "user_id": "u6ee962",
+      "startup_name": "AgriSense AI",
+      "sector": "",
+      "stage": "Growth",
+      "startup_overview": "AgriSense AI is a pioneering technology-driven startup that converges the realms of agriculture and artificial intelligence to empower farmers with data-driven insights, thereby enhancing productivity and sustainability.",
+      "website": "",
+      "application_email": "avnigaur850@gmail.com",
+      "problem_statement": "Farmers often rely on traditional methods, resulting in inefficient resource utilization and delayed decision-making, which ultimately leads to lower yields and increased operational costs.",
+      "solution_summary": "The platform leverages IoT sensors and predictive analytics to provide real-time insights, enabling farmers to make informed decisions and optimize their agricultural practices.",
+      "target_customers": "Small and medium-scale farmers, agricultural cooperatives, and government-backed farming initiatives.",
+      "business_model": "AgriSense AI generates revenue through subscription plans, partnerships with agri-enterprises, and sales of IoT-based hardware kits, with a focus on scaling its impact through strategic partnerships with government agencies.",
+      "team_size": 0,
+      "founded_year": 2026,
+      "location": "",
+      "documents": {
+        "pitch_deck": null,
+        "financial_projections": null,
+        "letters_of_support": null,
+        "budget_breakdown": null
+      },
+      "profile_completion": {
+        "score": 0,
+        "missing_fields": []
+      }
+    },
+    {
+      "founder_id": "f409bcf",
+      "user_id": "u90e29c",
+      "startup_name": "AgriSense AI",
+      "sector": "",
+      "stage": "",
+      "startup_overview": "AgriSense AI is a pioneering technology-driven startup that converges the realms of agriculture and artificial intelligence to empower farmers with data-driven insights, thereby enhancing productivity and sustainability.",
+      "website": "",
+      "application_email": "rajeevsharmapappu123@gmail.com",
+      "problem_statement": "Farmers often rely on traditional methods, resulting in inefficient resource utilization and delayed decision-making, ultimately leading to lower yields and increased operational costs.",
+      "solution_summary": "The platform leverages IoT sensors and predictive analytics to provide real-time insights, enabling farmers to make informed decisions through actionable recommendations delivered via a mobile application.",
+      "target_customers": "Small and medium-scale farmers, agricultural cooperatives, and government-backed farming initiatives.",
+      "business_model": "AgriSense AI generates revenue through subscription plans, partnerships with agri-enterprises, and sales of IoT-based hardware kits, with a focus on scalability and impact through government agency partnerships.",
+      "team_size": 0,
+      "founded_year": 2026,
+      "location": "",
+      "documents": {
+        "pitch_deck": null,
+        "financial_projections": null,
+        "letters_of_support": null,
+        "budget_breakdown": null
+      },
+      "profile_completion": {
+        "score": 0,
+        "missing_fields": []
+      }
+    },
+    {
+      "founder_id": "f1a08f7",
+      "user_id": "u2712b0",
+      "startup_name": "AgriSense AI",
+      "sector": "",
+      "stage": "Growth",
+      "startup_overview": "AgriSense AI is a pioneering technology-driven startup that converges the realms of agriculture and artificial intelligence to empower farmers with data-driven insights, thereby enhancing productivity and sustainability.",
+      "website": "",
+      "application_email": "om@agrisens.com",
+      "problem_statement": "Farmers often rely on traditional methods, resulting in inefficient resource utilization and delayed decision-making, ultimately leading to lower yields and increased operational costs.",
+      "solution_summary": "The platform leverages IoT sensors and predictive analytics to provide real-time insights, enabling farmers to make informed decisions through actionable recommendations delivered via a mobile application.",
+      "target_customers": "Small and medium-scale farmers, agricultural cooperatives, and government-backed farming initiatives.",
+      "business_model": "AgriSense AI generates revenue through subscription plans, partnerships with agri-enterprises, and sales of IoT-based hardware kits, with a focus on scalability and impact through government agency partnerships.",
+      "team_size": 0,
+      "founded_year": 2026,
+      "location": "",
+      "documents": {
+        "pitch_deck": null,
+        "financial_projections": null,
+        "letters_of_support": null,
+        "budget_breakdown": null
+      },
+      "profile_completion": {
+        "score": 0,
+        "missing_fields": []
+      }
+    },
+    {
+      "founder_id": "f374c20",
+      "user_id": "ucfa5e7",
+      "startup_name": "AgriSense AI",
+      "sector": "AgriTech",
+      "stage": "Growth",
+      "startup_overview": "AgriSense AI is a pioneering technology-driven startup that converges the realms of agriculture and artificial intelligence to empower farmers with data-driven insights, thereby enhancing productivity and sustainability.",
+      "website": "",
+      "application_email": "om@agrisense.co",
+      "problem_statement": "Farmers often rely on traditional methods, resulting in inefficient resource utilization and delayed decision-making, ultimately leading to lower yields and increased operational costs.",
+      "solution_summary": "The platform leverages IoT sensors and predictive analytics to provide real-time insights, enabling farmers to make informed decisions and optimize their operations through actionable recommendations delivered via a mobile application.",
+      "target_customers": "Small and medium-scale farmers, agricultural cooperatives, and government-backed farming initiatives.",
+      "business_model": "AgriSense AI generates revenue through subscription plans, partnerships with agri-enterprises, and sales of IoT-based hardware kits, with a focus on scaling its impact through strategic partnerships with government agencies.",
+      "team_size": 0,
+      "founded_year": 2026,
+      "location": "",
+      "documents": {
+        "pitch_deck": null,
+        "financial_projections": null,
+        "letters_of_support": null,
+        "budget_breakdown": null
+      },
+      "profile_completion": {
+        "score": 0,
+        "missing_fields": []
+      }
+    }
+  ],
+  "opportunities": [
+    {
+      "opportunity_id": "opp_ac8390",
+      "title": "FutureX AI Campus Fund",
+      "provider": "Startup Grants India",
+      "description": "India's biggest platform for student-led AI startups providing investment and masterclasses.",
+      "eligibility": [
+        "Student-led (UG/PG/Research)",
+        "Graduates from 2023 onwards",
+        "Min 25% equity held by founders"
+      ],
+      "type": "Grant / Equity",
+      "amount": "Up to ₹8.5 Cr",
+      "deadline": "April 10, 2026",
+      "location": "India",
+      "sector": "AI / DeepTech",
+      "link": "https://www.startupgrantsindia.com/futurex-ai-campus-fund-2nd-edition-by-campus-fund-google-cloud",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-10T12:30:50.984Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z"
+    },
+    {
+      "opportunity_id": "opp_667781",
+      "title": "BioVerse Challenge 2025 by Thermo Fisher Scientific Thermo",
+      "provider": "Startup Grants India",
+      "description": "BioVerse Challenge 2025 by Thermo Fisher Scientific Thermo Fisher ScientificacceleratorNationwide challenge by Thermo Fisher for early-stage and growth-stage biotech startups registered with DPIIT.",
+      "eligibility": [
+        "Early-stage",
+        "Growth-stage",
+        "Student-led",
+        "Graduates",
+        "Min 25% equity"
+      ],
+      "type": "Challenge",
+      "amount": "Variable",
+      "deadline": "April 10, 2026",
+      "location": "Nationwide",
+      "sector": "Biotech / DeepTech",
+      "link": "https://www.startupgrantsindia.com/bioverse-challenge-2025-by-thermo-fisher-scientific",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-10T12:30:50.984Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z"
+    },
+    {
+      "opportunity_id": "opp_acda5a",
+      "title": "The Building Her Community Grant by Freelancing Females",
+      "provider": "Startup Grants India",
+      "description": "Freelancing Females, HeartbeatgrantGrant for women founders, freelancers, entrepreneurs, and community builders. Open to all genders aligned with the mission of empowering women in business.",
+      "eligibility": [
+        "Open to all genders aligned with the mission of empowering women in business"
+      ],
+      "type": "Grant",
+      "amount": "₹4.2 Lakhs - ₹4.2 Lakhs",
+      "deadline": "April 10, 2026",
+      "location": "Global",
+      "sector": "women founders / freelancers / entrepreneurs / community builders",
+      "link": "https://www.startupgrantsindia.com/the-building-her-community-grant-by-freelancing-females",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-10T12:30:50.984Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z"
+    },
+    {
+      "opportunity_id": "opp_725fd8",
+      "title": "Amazon Saheli Accelerate Season 2 Amazon India",
+      "provider": "Startup Grants India",
+      "description": "acceleratorwomenacceleratoramazonsaheliecommerced2cmentorship+1 more",
+      "eligibility": [],
+      "type": "Grant",
+      "amount": "Variable",
+      "deadline": "April 15, 2026",
+      "location": "India",
+      "sector": "All Sectors",
+      "link": "https://www.startupgrantsindia.com/amazon-saheli-accelerate-season-2-262",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-10T12:30:50.984Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z"
+    },
+    {
+      "opportunity_id": "opp_bsgc26",
+      "title": "Bharat Startup Grand Challenge 2026",
+      "provider": "MASA Forum / Startup India",
+      "description": "National initiative connecting startups with solving sector-specific challenges, featuring a dedicated Digital & FinTech Inclusion track.",
+      "eligibility": "Indian DPIIT-recognized startups at idea, prototype, or early revenue stages.",
+      "type": "Grant and Mentorship",
+      "amount": "Up to ₹5 Lakh",
+      "deadline": "Dec 31, 2026",
+      "location": "India",
+      "sector": "FinTech & Digital Inclusion",
+      "link": "https://www.startupgrantsindia.com/bharat-startup-grand-challenge-2026",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-10T11:00:00.000Z",
+      "last_seen_at": "2026-04-10T11:00:00.000Z",
+      "raw_scraped_text": "Bharat Startup Grand Challenge (BSGC) 2026 is a DPIIT-approved national initiative designed to identify and scale high-impact indigenous innovations. Key tracks include Digital & FinTech Inclusion, Agri-Tech, and Healthcare. Selected startups receive grants up to ₹5 Lakh, expert mentorship, and incubation support. Open to startups at all stages from idea to early revenue.",
+      "benefits": [
+        "Grants up to ₹5 Lakh",
+        "Incubation support and access to infrastructure",
+        "National-level visibility and benchmarking",
+        "Strategic mentorship from industry leaders"
+      ],
+      "formatted_details": {
+        "about": "The Bharat Startup Grand Challenge 2026 is a mission-mode program to bridge the gap between startups and real-world challenges. It focuses on identifying high-impact innovations across 12 strategic themes including Fintech Inclusion.",
+        "eligibility": [
+          "Must be an Indian startup registered with DPIIT",
+          "Open to startups from idea stage to early revenue",
+          "Solutions must align with one of the 12 challenge themes (e.g., Digital & FinTech Inclusion)"
+        ],
+        "benefits": [
+          "Grant funding to accelerate product development",
+          "Mentorship and networking with industry experts",
+          "Visibility at a national scale"
+        ],
+        "official_deadline": "Dec 31, 2026"
+      }
+    },
+    {
+      "opportunity_id": "opp_4deccb",
+      "title": "R|Elan Circular Design Challenge 2026 R|Elan (Reliance Industries)",
+      "provider": "Startup Grants India",
+      "description": "Global competition for sustainable fashion innovations by designers and startups, offering seed funding and mentorship.",
+      "eligibility": [],
+      "type": "Seed Funding and Mentorship",
+      "amount": "Variable",
+      "deadline": "April 14, 2026",
+      "location": "Global",
+      "sector": "Sustainable Fashion",
+      "link": "https://www.startupgrantsindia.com/r-elan-circular-design-challenge-2026",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z",
+      "formatted_details": {
+        "about": "R|Elan Circular Design Challenge is a global design competition by R|Elan (Reliance Industries) in partnership with United Nations India, Lakmé Fashion Week, and FDCI. It aims to support designers, entrepreneurs, and startups engaged in sustainable fashion innovation.",
+        "eligibility": [
+          "Organizations or labels operating for a maximum of eight years",
+          "Individual designers and consortiums of up to four professionals",
+          "Open to global applicants",
+          "Must demonstrate circularity principles and measurable environmental benefits"
+        ],
+        "benefits": [
+          "Winner: INR 15 lakhs in seed funding, trophy, and six months of mentorship",
+          "Runner-up: INR 5 lakhs in seed funding and mentorship"
+        ],
+        "official_deadline": "Apr 14, 2026"
+      },
+      "benefits": [
+        "Winner: INR 15 lakhs in seed funding, trophy, and six months of mentorship",
+        "Runner-up: INR 5 lakhs in seed funding and mentorship"
+      ]
+    },
+    {
+      "opportunity_id": "opp_836a38",
+      "title": "Innovate for Impact Challenge 2026 World Food Prize",
+      "provider": "Startup Grants India",
+      "description": "Innovate for Impact Challenge 2026 World Food Prize Foundationgrantagtechagriculturesustainabilityglobal challengestartup competitionfood securityIdea Stage+3 moreDeadline: April 15, 2026Upto: ₹45 Lakhs",
+      "eligibility": [
+        "Idea Stage+3"
+      ],
+      "type": "Grant",
+      "amount": "Variable",
+      "deadline": "April 15, 2026",
+      "location": "Global",
+      "sector": "Agriculture and Sustainability",
+      "link": "https://www.startupgrantsindia.com/innovate-for-impact-challenge-2026-by-world-food-prize-foundation-326",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z",
+      "formatted_details": {
+        "about": "The Innovate for Impact Challenge is a global initiative by the World Food Prize Foundation to accelerate early-stage AgTech startups addressing food security and sustainability. It features a live pitch competition at the 2026 Borlaug Dialogue in Des Moines, Iowa.",
+        "eligibility": [
+          "Early-stage, for-profit startup in the AgTech space",
+          "Stage from validated concept to pre-Series A",
+          "At least one founder must be working full-time"
+        ],
+        "benefits": [
+          "Top prize of $50,000 USD",
+          "Global exposure to investors, policymakers, and agricultural leaders"
+        ],
+        "official_deadline": "Apr 15, 2026"
+      },
+      "benefits": [
+        "Top prize of $50,000 USD",
+        "Global exposure to investors, policymakers, and agricultural leaders"
+      ]
+    },
+    {
+      "opportunity_id": "opp_7bdf47",
+      "title": "BioNEST Incubation Program – FITT IIT Delhi FITT...",
+      "provider": "Startup Grants India",
+      "description": "Biotech incubation program for innovators at ideation to early prototype stages.",
+      "eligibility": [
+        "Student-led (UG/PG/Research)",
+        "Graduates from 2023 onwards",
+        "Min 25% equity held by founders"
+      ],
+      "type": "Grant",
+      "amount": "Variable",
+      "deadline": "April 15, 2026",
+      "location": "India",
+      "sector": "All Sectors",
+      "link": "https://www.startupgrantsindia.com/bionest-incubation-program-fitt-iit-delhi",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z",
+      "formatted_details": {
+        "about": "The BioNEST Incubation Program at FITT IIT Delhi, supported by BIRAC, is a dedicated biotechnology business incubation facility. It provides a resource-rich environment for biotech innovators at ideation, proof-of-concept, or early prototype stages.",
+        "eligibility": [
+          "Biotech innovators and startups at ideation, proof-of-concept, or early prototype stages",
+          "Focus sectors: Biotechnology, biomedical devices, and nanotechnology",
+          "First-generation entrepreneurs in biotech are specifically targeted"
+        ],
+        "benefits": [
+          "Access to shared laboratory equipment and cutting-edge facilities at IIT Delhi",
+          "Mentoring by IIT Delhi faculty and industry experts",
+          "Business plan refinement, IPR filing guidance, and technology transfer assistance"
+        ],
+        "official_deadline": "Apr 15, 2026"
+      },
+      "benefits": [
+        "Access to shared laboratory equipment and cutting-edge facilities at IIT Delhi",
+        "Mentoring by IIT Delhi faculty and industry experts",
+        "Business plan refinement, IPR filing guidance, and technology transfer assistance"
+      ]
+    },
+    {
+      "opportunity_id": "opp_1acc30",
+      "title": "Cohort 7 Incubation Program at VJTI TBI Foundation",
+      "provider": "Startup Grants India",
+      "description": "Incubation program for startups in energy, EVs, semiconductors, IoT, AI/ML, and cybersecurity.",
+      "eligibility": [],
+      "type": "Equity",
+      "amount": "Variable",
+      "deadline": "April 17, 2026",
+      "location": "Mumbai, India",
+      "sector": "DeepTech",
+      "link": "https://www.startupgrantsindia.com/cohort-7-incubation-program-at-vjti-tbi-foundation",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z",
+      "formatted_details": {
+        "about": "VJTI TBI Foundation in Mumbai is launching Cohort 7 of its deep tech incubation program. The program invites startups in energy, electric vehicles, semiconductors, IoT, AI/ML, and cybersecurity for a structured incubation experience.",
+        "eligibility": [
+          "Startups in Energy, Electric Vehicles, Semiconductors, IoT, AI/ML, or Cyber Security",
+          "Applications must be submitted through the Startup India portal"
+        ],
+        "benefits": [
+          "State-of-the-art laboratory and testing infrastructure",
+          "Entrepreneurship training and mentorship from industry professionals",
+          "Facilitated investor connections and networking for fundraising",
+          "Marketing, go-to-market support, and talent recruitment assistance"
+        ],
+        "official_deadline": "Apr 17, 2026"
+      },
+      "benefits": [
+        "State-of-the-art laboratory and testing infrastructure",
+        "Entrepreneurship training and mentorship from industry professionals",
+        "Facilitated investor connections and networking for fundraising",
+        "Marketing, go-to-market support, and talent recruitment assistance"
+      ]
+    },
+    {
+      "opportunity_id": "opp_9eb913",
+      "title": "Google for Startups Accelerator: India Google for StartupsacceleratorEquity-free",
+      "provider": "Startup Grants India",
+      "description": "Equity-free accelerator for AI-first startups in India, Seed to Series A.",
+      "eligibility": [],
+      "type": "Equity-free",
+      "amount": "Variable",
+      "deadline": "April 19, 2026",
+      "location": "India",
+      "sector": "AI",
+      "link": "https://www.startupgrantsindia.com/google-for-startups-accelerator-india",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z"
+    },
+    {
+      "opportunity_id": "opp_969195",
+      "title": "iAccelerate Batch 2 Tamil Nadu Technology Hub (iTNT Hub)",
+      "provider": "Startup Grants India",
+      "description": "iAccelerate Batch 2 Tamil Nadu Technology Hub (iTNT Hub)acceleratorDeep tech accelerator for startups in Tier 2/3 cities of Tamil Nadu (TRL 3+).",
+      "eligibility": [],
+      "type": "Grant",
+      "amount": "Variable",
+      "deadline": "April 20, 2026",
+      "location": "Tamil Nadu",
+      "sector": "DeepTech",
+      "link": "https://www.startupgrantsindia.com/iaccelerate-batch-2-itnt-hub-tamil-nadu",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-10T12:30:50.984Z"
+    },
+    {
+      "opportunity_id": "opp_ff8cb4",
+      "title": "BIRAC LEAP Fund",
+      "provider": "Startup Grants India",
+      "description": "Funding for biotech and medtech startups up to ₹70L.",
+      "eligibility": [
+        "Startups in the biotech and medtech sectors",
+        "Eligibility criteria not explicitly mentioned"
+      ],
+      "type": "Equity funding",
+      "amount": "Variable",
+      "deadline": "April 20, 2026",
+      "location": "IIT Delhi",
+      "sector": "Biotech & MedTech",
+      "link": "https://www.startupgrantsindia.com/fitt-iit-delhi-birac-leap-fund-biotech-medtech-startups-456",
+      "credibility_source": "Verified via StartupIndia.gov.in",
+      "match_score": 0,
+      "scraped_at": "2026-04-09T18:31:48.214Z",
+      "last_seen_at": "2026-04-09T18:31:48.214Z"
+    }
+  ],
+  "saved_opportunities": [
+    {
+      "saved_id": "sc32a37",
+      "user_id": "u1",
+      "opportunity_id": "opp_19274a",
+      "saved_date": "2026-04-06"
+    },
+    {
+      "saved_id": "sce2869",
+      "user_id": "u1",
+      "opportunity_id": "opp_d905b6",
+      "saved_date": "2026-04-10"
+    },
+    {
+      "saved_id": "s946516",
+      "user_id": "ucfa5e7",
+      "opportunity_id": "opp_ac8390",
+      "saved_date": "2026-04-10"
+    }
+  ],
+  "applications": [],
+  "drafts": []
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundMe | Application Draft Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: var(--color-bg-body) !important; transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .main-content {
+            background: var(--color-bg-body) !important; transition: background 0.3s ease;
+        }
+
+        .preview-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-bg-surface);
+            border: none;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .preview-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .preview-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-subtitle {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+        }
+
+        .preview-section {
+            margin-bottom: 2rem;
+        }
+
+        .preview-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preview-section-content {
+            font-size: 1rem;
+            color: var(--color-text-main);
+            line-height: 1.6;
+            background: var(--color-bg-body);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+            justify-content: center;
+        }
+
+        .preview-actions .btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">FundMe.</span>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item" data-tooltip="Dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    <span class="nav-item-label">Dashboard</span>
+                </a>
+                <a href="explorer.html" class="nav-item" data-tooltip="Explorer">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                    <span class="nav-item-label">Explorer</span>
+                </a>
+                <a href="saved.html" class="nav-item" data-tooltip="Saved">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+                    </svg>
+                    <span class="nav-item-label">Saved</span>
+                </a>
+                <a href="drafts.html" class="nav-item active" data-tooltip="Drafts">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 0v6h6" />
+                    </svg>
+                    <span class="nav-item-label">Drafts</span>
+                </a>
+                <a href="applications.html" class="nav-item" data-tooltip="Applications">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                    </svg>
+                    <span class="nav-item-label">Applications</span>
+                </a>
+                <a href="business-opportunities.html" class="nav-item" data-tooltip="Business Opportunities">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M20.5 6c-2.61.7-5.67 1-8.5 1s-5.89-.3-8.5-1L3 8c1.86.5 4 .83 6 1v13h2v-6h2v6h2V9c2-.17 4.14-.5 6-1l-.5-2zM12 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z" />
+                    </svg>
+                    <span class="nav-item-label">Business Opportunities</span>
+                </a>
+                <a href="profile.html" class="nav-item" data-tooltip="Startup Profile">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+                    </svg>
+                    <span class="nav-item-label">Startup Profile</span>
+                </a>
+                <div class="sidebar-divider"></div>
+                <a href="settings.html" class="nav-item" data-tooltip="Settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.488.488 0 0 0-.59.22L2.09 8.83a.488.488 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg>
+                    <span class="nav-item-label">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <button class="btn btn-outline" id="menu-toggle"
+                        style="margin-right: 1rem; padding: 4px 8px; display: none;">☰</button>
+                    <a href="draft-generator.html" style="color: var(--color-text-secondary); text-decoration: none;">←
+                        Edit Draft</a>
+                    <h1 class="topbar-title">Draft Review</h1>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="font-size: 0.875rem; text-align: right;">
+                        <div style="font-weight: 600;" id="header_user_name">...</div>
+                        <div style="font-size: 0.75rem; color: var(--color-text-secondary);" id="header_user_meta">...
+                        </div>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=User&background=0ea5e9&color=fff&size=32"
+                        alt="User Profile" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" id="header_user_avatar">
+                </div>
+            </header>
+
+            <div class="container" style="padding-top: var(--spacing-lg); padding-bottom: 4rem;">
+                <div class="preview-container">
+                    <div class="preview-header">
+                        <h2 class="preview-title" id="page-title">Application Draft</h2>
+                        <p class="preview-subtitle" id="page-subtitle">Your final draft is ready to be used in your application.</p>
+                    </div>
+
+                    <div id="preview-content">
+                        <!-- Sections will be rendered here -->
+                    </div>
+
+                    <div class="preview-actions">
+                        <button class="btn btn-outline" id="editDraftBtn">Edit Draft</button>
+                        <button class="btn btn-outline" onclick="copyAll()">Copy Text</button>
+                        <button class="btn btn-outline" onclick="exportDraft()">Export PDF</button>
+                        <a href="https://example.com/apply" target="_blank" class="btn btn-primary" id="applyBtn"
+                            style="text-decoration: none; display: inline-flex;">Apply Externally &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        const TEMPLATES = {
+            'o11': { 
+                title: "Google AI for Government Innovation",
+                subtitle: "Strategic Draft for AI public sector grant",
+                sections: [
+                    { title: "I. Organization and Submitter Info", fieldIds: ["o11_org_name", "o11_org_country", "o11_org_classification", "o11_org_founded", "o11_org_budget", "o11_org_employees", "o11_org_website", "o11_org_social", "o11_prev_funding", "o11_contact_name", "o11_contact_email", "o11_contact_phone"] },
+                    { title: "II. Project Overview", fieldIds: ["o11_proj_title", "o11_proj_summary", "o11_proj_stage", "o11_proj_alignment"] },
+                    { title: "III. AI Methodology", fieldIds: ["o11_ai_stack", "o11_ai_innovation", "o11_ai_data"] },
+                    { title: "IV. Impact and Scalability", fieldIds: ["o11_impact_metrics", "o11_scaling_plan"] }
+                ],
+                labels: {
+                    "o11_org_name": "Organization Name", "o11_org_country": "Country", "o11_org_classification": "Classification", "o11_org_founded": "Year Founded", "o11_org_budget": "Annual Budget (USD)", "o11_org_employees": "Employees", "o11_org_website": "Website", "o11_org_social": "Social Channel", "o11_prev_funding": "Previous Google Funding", "o11_contact_name": "Submitter Name", "o11_contact_email": "Submitter Email", "o11_contact_phone": "Submitter Phone",
+                    "o11_proj_title": "Project Title", "o11_proj_summary": "Project Summary", "o11_proj_stage": "Project Stage", "o11_proj_alignment": "Goal Alignment",
+                    "o11_ai_stack": "AI Tech Stack", "o11_ai_innovation": "AI Innovation", "o11_ai_data": "Data Strategy",
+                    "o11_impact_metrics": "Impact Metrics", "o11_scaling_plan": "Scaling Plan"
+                }
+            },
+            'o10': { // ARIA Research Funding
+                title: "ARIA Research Funding",
+                subtitle: "Strategic Draft for high-risk research",
+                sections: [
+                    { title: "Application Details", fieldIds: ["o10_proposal", "o10_novelty", "o10_methodology", "o10_impact", "o10_milestones"] }
+                ],
+                labels: {
+                    "o10_proposal": "Project Proposal", "o10_novelty": "Innovation / Novelty", "o10_methodology": "Technical Methodology", "o10_impact": "Impact Stat", "o10_milestones": "Execution Plan"
+                }
+            },
+            'generic': {
+                title: "Application Draft Review",
+                subtitle: "Your final draft is ready to be used in your application.",
+                sections: [
+                    { title: "Draft Content", fieldIds: ["overviewText", "problemText", "solutionText", "marketText", "teamText", "tractionText"] }
+                ],
+                labels: {
+                    "overviewText": "Startup Overview", "problemText": "Problem Statement", "solutionText": "Solution", "marketText": "Market Opportunity", "teamText": "Team", "tractionText": "Traction"
+                }
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const opportunityId = params.get('opportunity_id') || 'generic';
+        const template = TEMPLATES[opportunityId] || TEMPLATES['generic'];
+
+        function loadDraft() {
+            document.getElementById('page-title').textContent = template.title;
+            const container = document.getElementById('preview-content');
+            container.innerHTML = '';
+
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userId = user ? user.user_id : 'u1';
+            const key = `draft_${userId}_${opportunityId}`;
+            const savedDraft = JSON.parse(localStorage.getItem(key)) || {};
+
+            template.sections.forEach(section => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'preview-section';
+                
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'preview-section-title';
+                titleDiv.textContent = section.title;
+                sectionDiv.appendChild(titleDiv);
+
+                section.fieldIds.forEach(fid => {
+                    const label = template.labels[fid] || fid;
+                    const content = savedDraft[fid] || "---";
+                    
+                    const fieldContainer = document.createElement('div');
+                    fieldContainer.style.marginBottom = '1.5rem';
+                    
+                    const fieldLabel = document.createElement('div');
+                    fieldLabel.style.fontSize = '0.75rem';
+                    fieldLabel.style.fontWeight = '700';
+                    fieldLabel.style.color = 'var(--color-text-secondary)';
+                    fieldLabel.style.marginBottom = '0.25rem';
+                    fieldLabel.textContent = label.toUpperCase();
+                    fieldContainer.appendChild(fieldLabel);
+
+                    const fieldContent = document.createElement('div');
+                    fieldContent.className = 'preview-section-content';
+                    fieldContent.style.marginBottom = '0'; // Custom padding
+                    fieldContent.textContent = content;
+                    fieldContainer.appendChild(fieldContent);
+                    
+                    sectionDiv.appendChild(fieldContainer);
+                });
+
+                container.appendChild(sectionDiv);
+            });
+
+            // Setup buttons
+            document.getElementById('editDraftBtn').onclick = () => {
+                window.location.href = `draft-generator.html?opportunity_id=${opportunityId}`;
+            };
+        }
+
+        function copyAll() {
+            let fullText = `${template.title}\n\n`;
+            document.querySelectorAll('.preview-section').forEach(section => {
+                const title = section.querySelector('.preview-section-title').innerText;
+                fullText += `--- ${title} ---\n`;
+                section.querySelectorAll('.preview-section-content').forEach((content, i) => {
+                    const label = section.querySelectorAll('div[style*="font-size: 0.75rem"]')[i].innerText;
+                    fullText += `${label}\n${content.innerText}\n\n`;
+                });
+            });
+            navigator.clipboard.writeText(fullText).then(() => {
+                alert('Full text copied to clipboard!');
+            });
+        }
+
+        function exportDraft() {
+            alert('Draft exported successfully!');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDraft);
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+key.txt
+1.txt
+uploads/
+evals/logs/
+.env
+.DS_Store
+*.log
